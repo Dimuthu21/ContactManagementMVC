@@ -1,0 +1,26 @@
+﻿/* General global styling for all pages */
+
+body {
+	font-family: 'Segoe UI', sans-serif;
+	background-color: #f8f9fa;
+}
+
+/* Buttons should have consistent width */
+.btn-fixed-width {
+	min-width: 110px;
+}
+
+/* Form elements must stretch properly */
+.form-control {
+	max-width: none !important;
+}
+
+/* Global spacing for form labels */
+.form-label {
+	font-weight: 500;
+}
+
+/* Utility class for page messages */
+#messageArea {
+	margin-top: 10px;
+}

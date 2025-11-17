@@ -1,0 +1,193 @@
+﻿@model List<ContactManagementMVC.Models.Country>
+
+@{
+    ViewBag.Title = "Contact Management";
+}
+
+@section Styles {
+    <link href="~/Content/CSS/common.css" rel="stylesheet" />
+    <link href="~/Content/CSS/Contact/Contact.css" rel="stylesheet" />
+}
+
+<div class="container-fluid">
+
+    <!-- Simple success/error message area -->
+    <div id="messageArea" class="alert alert-success" style="display:none;"></div>
+
+    <!-- Title Row -->
+    <div class="row mb-3">
+        <div class="col-md-6 col-12">
+            <h2>Contact Management</h2>
+        </div>
+        <div class="col-md-6 col-12 text-end">
+            <div class="action-buttons d-flex justify-content-end gap-2">
+            </div>
+        </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="card">
+        <div class="card-body">
+
+            <!-- Hidden fields -->
+            <input type="hidden" id="ContactID" />
+            <input type="hidden" id="LastUpdated" />
+
+            <!-- Dynamic URLs for AJAX -->
+            <input type="hidden" id="urlLoadContacts" value="@Url.Action("LoadContacts", "Contact")" />
+            <input type="hidden" id="urlSave" value="@Url.Action("SaveContact", "Contact")" />
+            <input type="hidden" id="urlDelete" value="@Url.Action("DeleteContact", "Contact")" />
+            <input type="hidden" id="urlGetContact" value="@Url.Action("GetContact", "Contact")" />
+
+
+
+
+            <!-- FIRST ROW -->
+            <div class="row mb-3">
+
+                <div class="col-md-4 col-12">
+                    <div class="form-group">
+                        <label class="form-label required">Name</label>
+                        <input type="text" id="Name" class="form-control" placeholder="Enter name" />
+                        <span class="text-danger" id="errName"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-12">
+                    <div class="form-group">
+                        <label class="form-label required">Mobile</label>
+                        <input type="text" id="Mobile" class="form-control" placeholder="Enter mobile" />
+                        <span class="text-danger" id="errMobile"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-12">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="Email" class="form-control" placeholder="Enter email" />
+                        <span class="text-danger" id="errEmail"></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SECOND ROW -->
+            <div class="row mb-3">
+
+                <div class="col-md-8 col-12">
+                    <div class="form-group">
+                        <label class="form-label">Address</label>
+                        <textarea id="Address" class="form-control inventory-description" rows="3" placeholder="Enter address"></textarea>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-12">
+                    <div class="form-group">
+                        <label class="form-label">Tel</label>
+                        <input type="text" id="Tel" class="form-control" placeholder="Enter telephone" />
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- THIRD ROW -->
+            <div class="row mb-3">
+
+                <div class="col-md-4 col-12">
+                    <div class="form-group">
+                        <label class="form-label required">Country</label>
+                        <select id="CountryID" class="form-control">
+                            <option value="">Select Country</option>
+                            @foreach (var item in Model)
+                            {
+                                <option value="@item.CountryID">@item.CountryName</option>
+                            }
+                        </select>
+                        <span class="text-danger" id="errCountry"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-12">
+                    <div class="form-group">
+                        <label class="form-label required">Status</label>
+                        <select id="Status" class="form-control">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BUTTON ROW -->
+            <div class="row mb-3">
+                <div class="col-md-4 col-12 form-actions d-flex flex-wrap gap-3">
+                    <button type="button" id="btnSave" class="btn btn-primary btn-fixed-width">Save</button>
+                    <button type="button" id="btnClear" class="btn btn-secondary btn-fixed-width">Clear</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CONTACT TABLE -->
+    <div class="card mt-4">
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover" id="contactTable">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Mobile</th>
+                        <th>Email</th>
+                        <th>Country</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in ViewBag.Contacts)
+                    {
+                        <tr ondblclick="openModal(@c.ContactID)">
+                            <td>@c.Name</td>
+                            <td>@c.Mobile</td>
+                            <td>@c.Email</td>
+                            <td>@c.CountryName</td>
+                            <td>@c.Status</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- EDIT/DELETE MODAL (Bootstrap 3 Compatible) -->
+<div class="modal fade" id="editModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Contact Options</h4>
+            </div>
+
+            <div class="modal-body">
+                <p id="modalText">Loading...</p>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" id="btnEdit" class="btn btn-primary">Edit</button>
+                <button type="button" id="btnModalDelete" class="btn btn-danger">Delete</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/Scripts/Contact/Contact.js"></script>
+}

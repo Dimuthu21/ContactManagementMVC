@@ -1,0 +1,44 @@
+﻿
+.inventory-description {
+    width: 100% !important;
+    resize: vertical;
+}
+
+/* Form spacing */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+/* Error messages in red */
+.text-danger {
+    font-size: 13px;
+}
+
+/* Table hover effect */
+#contactTable tbody tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+/* Card spacing for consistent UI */
+.card {
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+/* On smaller screens */
+@media (max-width: 767.98px) {
+
+    .form-label {
+        font-size: 14px;
+        margin-bottom: 3px;
+    }
+
+    .inventory-description {
+        width: 100% !important;
+    }
+
+    .form-actions {
+        text-align: center;
+    }
+}
